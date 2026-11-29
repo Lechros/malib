@@ -1,4 +1,4 @@
-import { GearCapability } from '../data';
+import { GearCapability, GearType } from '../data';
 import { ErrorCode, GearError } from '../error';
 import { createGear } from '../testing';
 import { canApplyScroll } from './upgrade';
@@ -78,6 +78,34 @@ describe('getYggdrasilScroll', () => {
 });
 
 describe('canApplyYggdrasil', () => {
+  it.each([GearType.machineEngine, GearType.dragonMask])(
+    '메카닉·드래곤 장비(%i)는 일반 주문서만 적용할 수 있다.',
+    (type) => {
+      const heart = createTarget();
+      heart.data.type = GearType.machineHeart;
+      const gear = createTarget();
+      gear.data.type = type;
+      for (const advanced of [false, true]) {
+        expect(heart.canApplyYggdrasil(advanced)).toBe(true);
+        expect(gear.canApplyYggdrasil(advanced)).toBe(false);
+        const error = new GearError(ErrorCode.Yggdrasil_UnsupportedGearType, {
+          gear,
+        });
+        expect(() =>
+          getYggdrasilScroll(gear, YggdrasilType.str, advanced),
+        ).toThrow(error);
+        const scroll = getYggdrasilScroll(heart, YggdrasilType.str, advanced);
+        expect(canApplyScroll(gear, scroll)).toBe(false);
+        expect(() => gear.applyScroll(scroll)).toThrow(error);
+      }
+      expect(gear.scrollUpgradeableCount).toBe(7);
+      expect(gear.growth).toBeUndefined();
+      expect(
+        canApplyScroll(gear, { name: 'STR 주문서', option: { str: 1 } }),
+      ).toBe(true);
+    },
+  );
+
   it('고급 여부를 생략하면 일반 주문서의 적용 가능 여부를 확인한다.', () => {
     const gear = createTarget(70);
     expect(canApplyYggdrasil(gear)).toBe(true);

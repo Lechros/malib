@@ -1,6 +1,6 @@
 import { ErrorCode, GearError } from '../error';
 import { ReadonlyGear } from '../ReadonlyGear';
-import { canApplyScroll, Scroll } from './upgrade';
+import { canApplyScroll, checkYggdrasilGearType, Scroll } from './upgrade';
 
 /**
  * 이그드라실의 축복 종류
@@ -29,11 +29,13 @@ export function canApplyYggdrasil(
   return (
     canApplyScroll(gear) &&
     !gear.growth &&
-    checkYggdrasilLevel(gear, advanced) === undefined
+    checkYggdrasilGear(gear, advanced) === undefined
   );
 }
 
-function checkYggdrasilLevel(gear: ReadonlyGear, advanced: boolean) {
+function checkYggdrasilGear(gear: ReadonlyGear, advanced: boolean) {
+  const code = checkYggdrasilGearType(gear);
+  if (code !== undefined) return code;
   const reqLevel = gear.req.level + gear.req.levelIncrease;
   if (reqLevel < (advanced ? 120 : 70) || reqLevel > (advanced ? 250 : 120))
     return ErrorCode.Yggdrasil_CreateScroll_ReqLevelOutOfRange;
@@ -48,14 +50,14 @@ function checkYggdrasilLevel(gear: ReadonlyGear, advanced: boolean) {
  * @returns 이그드라실의 축복 주문서.
  *
  * @throws {@link GearError}
- * 장비의 착용 레벨이 주문서의 적용 범위를 벗어난 경우.
+ * 장비 분류 또는 착용 레벨이 주문서의 적용 범위를 벗어난 경우.
  */
 export function getYggdrasilScroll(
   gear: ReadonlyGear,
   type: YggdrasilType,
   advanced = false,
 ): Scroll {
-  const code = checkYggdrasilLevel(gear, advanced);
+  const code = checkYggdrasilGear(gear, advanced);
   if (code !== undefined) {
     throw new GearError(code, { gear });
   }

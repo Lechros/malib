@@ -97,6 +97,8 @@ export const errorMessages = {
       '아이템의 주문의 흔적 강화에 {rate}% {type} 주문서가 없습니다.',
     [ErrorCode.Yggdrasil_CreateScroll_ReqLevelOutOfRange]:
       '아이템의 착용 레벨이 이그드라실의 축복 적용 범위를 벗어났습니다.',
+    [ErrorCode.Yggdrasil_UnsupportedGearType]:
+      '이 장비 분류에는 이그드라실의 축복을 사용할 수 없습니다.',
 
     [ErrorCode.Starforce_Apply_NotSupported]:
       '아이템이 스타포스 강화를 지원하지 않습니다.',
@@ -268,6 +270,8 @@ export const errorMessages = {
       "No {rate}% {type} scroll is available for this item's Spell Trace enhancement.",
     [ErrorCode.Yggdrasil_CreateScroll_ReqLevelOutOfRange]:
       "This item's required level is outside the range for Yggdrasil's Blessing.",
+    [ErrorCode.Yggdrasil_UnsupportedGearType]:
+      "Yggdrasil's Blessing cannot be applied to this gear type.",
 
     [ErrorCode.Starforce_Apply_NotSupported]:
       'This item does not support Star Force enhancement.',

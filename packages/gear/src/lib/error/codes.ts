@@ -30,6 +30,7 @@ export const enum ErrorCode {
   SpellTrace_CreateScroll_UnsupportedSpellTraceRate,
   SpellTrace_CreateScroll_UnsupportedTypeRateCombination,
   Yggdrasil_CreateScroll_ReqLevelOutOfRange,
+  Yggdrasil_UnsupportedGearType,
 
   Starforce_Apply_NotSupported,
   Starforce_Apply_Fixed,

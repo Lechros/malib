@@ -2,6 +2,7 @@ import { GearUpgradeOption, GearCapability, GearGrowthData } from '../data';
 import { ErrorCode, GearError } from '../error';
 import { Gear } from '../Gear';
 import { addOptions } from '../gearOption';
+import { isDragonGear, isMechanicGear } from '../gearType';
 import { ReadonlyGear } from '../ReadonlyGear';
 
 /**
@@ -140,12 +141,20 @@ export function canApplyScroll(gear: ReadonlyGear, scroll?: Scroll): boolean {
   return checkApplyScroll(gear, scroll) === undefined;
 }
 
+export function checkYggdrasilGearType(gear: ReadonlyGear) {
+  if (isMechanicGear(gear.type) || isDragonGear(gear.type))
+    return ErrorCode.Yggdrasil_UnsupportedGearType;
+  return undefined;
+}
+
 function checkApplyScroll(gear: ReadonlyGear, scroll?: Scroll) {
   if (!supportsUpgrade(gear)) return ErrorCode.Upgrade_ApplyScroll_NotSupported;
   if (gear.scrollUpgradeableCount <= 0)
     return ErrorCode.Upgrade_ApplyScroll_NoRemainingUpgradeCount;
-  if (scroll?.growth && gear.growth)
-    return ErrorCode.Upgrade_ApplyScroll_AlreadyGrowing;
+  if (scroll?.growth) {
+    if (gear.growth) return ErrorCode.Upgrade_ApplyScroll_AlreadyGrowing;
+    return checkYggdrasilGearType(gear);
+  }
   return undefined;
 }
 
