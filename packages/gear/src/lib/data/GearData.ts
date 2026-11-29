@@ -7,7 +7,7 @@ import { PotentialData } from './PotentialData';
 import { PotentialGrade } from './PotentialGrade';
 import { SoulWeaponData } from './SoulData';
 
-export const VERSION = 4;
+export const VERSION = 5;
 
 /**
  * 장비 정보

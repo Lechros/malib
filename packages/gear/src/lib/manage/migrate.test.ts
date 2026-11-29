@@ -1,3 +1,10 @@
+import {
+  Gear as GearV4,
+  GearCapability,
+  YggdrasilType,
+  getYggdrasilScroll,
+} from '@malib/gearV4';
+import { Gear } from '../Gear';
 import { migrate } from './migrate';
 import {
   GearDataV1,
@@ -70,7 +77,7 @@ describe('migrate', () => {
     });
   });
 
-  it('version 인자를 전달하지 않으면 GearDataV4로 마이그레이션한다.', () => {
+  it('version 인자를 전달하지 않으면 GearDataV5로 마이그레이션한다.', () => {
     const data = {
       id: 1000000,
       version: 2,
@@ -82,7 +89,7 @@ describe('migrate', () => {
     } satisfies GearDataV2;
     expect(migrate(data)).toEqual({
       id: 1000000,
-      version: 4,
+      version: 5,
       name: '테스트용 장비',
       icon: '1000000',
       type: GearTypeV3.cap,
@@ -287,6 +294,76 @@ describe('migrate', () => {
     } satisfies GearDataV3;
 
     expect(migrate(data, 4).soulWeapon).toEqual({ enchanted: true });
+  });
+
+  describe('v4 성장 출처', () => {
+    const base: GearDataV4 = {
+      version: 4,
+      id: 1000000,
+      icon: '1000000',
+      name: '모자',
+      type: GearTypeV4.cap,
+      req: { level: 120 },
+      attributes: { canScroll: GearCapability.Can },
+      scrollUpgradeableCount: 7,
+    };
+    it.each(Object.values(YggdrasilType))(
+      '%s 일반·고급 주문서 이름을 복원한다.',
+      (type) => {
+        for (const advanced of [false, true]) {
+          const old = new GearV4(structuredClone(base));
+          const scroll = getYggdrasilScroll(old, type, advanced);
+          old.applyScroll(scroll);
+          old.applyGrowth({ [type]: 2 });
+          old.attributes.growthExp = 37;
+          const gear = new Gear(migrate(old.data, 5));
+          expect(gear.data.growth).toEqual({
+            levels: old.data.growth!.levels,
+            scroll: scroll.name,
+          });
+          expect(gear.data.growthOption).toEqual({ [type]: 2 });
+          expect(gear.attributes.growthLevel).toBe(2);
+          expect(gear.attributes.growthExp).toBe(37);
+          gear.resetUpgrade();
+          expect(gear.data.growth).toBeUndefined();
+        }
+      },
+    );
+    it('장비 고유 성장은 출처 키를 생략하고 주문서 초기화 후에도 유지한다.', () => {
+      const levels = { 1: { exp: 70 } };
+      const gear = new Gear(
+        migrate({ ...base, growth: { source: 'growth', levels } }),
+      );
+      expect(gear.data.growth).not.toHaveProperty('scroll');
+      gear.resetUpgrade();
+      expect(gear.data.growth).toEqual({ levels });
+    });
+    it('판별할 수 없는 성장 주문서는 기존 수치를 보존하고 주문서 초기화 시 제거한다.', () => {
+      const step = { option: { str: [1, 3] as [number, number] } };
+      const invalidLevels: Array<NonNullable<GearDataV4['growth']>['levels']> =
+        [
+          { 1: step },
+          { 1: step, 2: step, 4: step },
+          { 1: step, 2: step, 3: { option: { dex: [1, 3] } } },
+          { 1: step, 2: step, 3: { option: { str: [2, 3] } } },
+        ];
+      for (const levels of invalidLevels) {
+        const gear = new Gear(
+          migrate({
+            ...base,
+            growthOption: { str: 2 },
+            growth: { source: 'scroll', levels },
+          }),
+        );
+        expect(gear.data.growth).toEqual({
+          scroll: '알 수 없는 이그드라실 주문서',
+          levels,
+        });
+        expect(gear.growthOption.str).toBe(2);
+        gear.resetUpgrade();
+        expect(gear.data.growth).toBeUndefined();
+      }
+    });
   });
 
   it('GearDataV4를 GearDataV4로 마이그레이션한다.', () => {

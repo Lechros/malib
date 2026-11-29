@@ -16,6 +16,14 @@ export enum YggdrasilType {
   luk = 'luk',
 }
 
+export function getYggdrasilScrollName(
+  type: YggdrasilType,
+  advanced: boolean,
+): string {
+  const names = { str: '힘', dex: '민첩성', int: '지력', luk: '행운' };
+  return `${advanced ? '고급 ' : ''}${names[type]}의 이그드라실의 축복`;
+}
+
 /**
  * 장비에 이그드라실의 축복을 적용할 수 있는 상태인지 여부를 확인합니다.
  * @param gear 확인할 장비.
@@ -61,9 +69,9 @@ export function getYggdrasilScroll(
   if (code !== undefined) {
     throw new GearError(code, { gear });
   }
-  const names = { str: '힘', dex: '민첩성', int: '지력', luk: '행운' };
+  const name = getYggdrasilScrollName(type, advanced);
   const growth: NonNullable<Scroll['growth']> = {
-    source: 'scroll',
+    scroll: name,
     levels: {},
   };
   const count = advanced ? 5 : 3;
@@ -74,7 +82,7 @@ export function getYggdrasilScroll(
     };
   }
   return {
-    name: `${advanced ? '고급 ' : ''}${names[type]}의 이그드라실의 축복`,
+    name,
     option: {},
     growth,
   };

@@ -17,11 +17,9 @@ import {
   supportsGrowth,
 } from './growth';
 
-function createGrowth(
-  source: GearGrowthData['source'] = 'growth',
-): GearGrowthData {
+function createGrowth(scroll?: string): GearGrowthData {
   return {
-    source,
+    scroll,
     levels: {
       1: { exp: 80, option: { str: [1, 2], attackPower: [0, 2] } },
       2: { exp: 120, option: { str: [2, 2], magicPower: [1, 1] } },
@@ -29,18 +27,18 @@ function createGrowth(
   };
 }
 
-function createGrowingGear(source: GearGrowthData['source'] = 'growth') {
+function createGrowingGear(scroll?: string) {
   return createGear({
-    growth: createGrowth(source),
+    growth: createGrowth(scroll),
     attributes: { growthLevel: 1, growthExp: 50 },
   });
 }
 
 describe('supportsGrowth', () => {
-  it.each(['growth', 'scroll'] as const)(
+  it.each([undefined, '힘의 이그드라실의 축복'] as const)(
     '%s 출처의 성장을 지원한다.',
-    (source) => {
-      expect(supportsGrowth(createGrowingGear(source))).toBe(true);
+    (scroll) => {
+      expect(supportsGrowth(createGrowingGear(scroll))).toBe(true);
     },
   );
 
@@ -268,10 +266,10 @@ describe('applyGrowth', () => {
 });
 
 describe('resetGrowth', () => {
-  it.each(['growth', 'scroll'] as const)(
+  it.each([undefined, '힘의 이그드라실의 축복'] as const)(
     '%s 출처와 규칙을 유지하고 성장 결과만 초기화한다.',
-    (source) => {
-      const gear = createGrowingGear(source);
+    (scroll) => {
+      const gear = createGrowingGear(scroll);
       applyGrowth(gear, { str: 2 });
       const growth = structuredClone(gear.data.growth);
 
@@ -336,7 +334,7 @@ describe('ReadonlyGear growth', () => {
 });
 
 describe('Gear growth', () => {
-  function createGrowingWeapon(source: GearGrowthData['source'] = 'growth') {
+  function createGrowingWeapon(scroll?: string) {
     return createGear({
       type: GearType.bow,
       req: { level: 120, job: { class: 4 } },
@@ -347,7 +345,7 @@ describe('Gear growth', () => {
       },
       baseOption: { attackPower: 49, armor: 19 },
       growth: {
-        source,
+        scroll,
         levels: {
           1: {
             exp: 80,
@@ -508,17 +506,17 @@ describe('Gear growth', () => {
     expect(gear.data.starforceOption).toEqual(before);
   });
 
-  it.each(['growth', 'scroll'] as const)(
+  it.each([undefined, '힘의 이그드라실의 축복'] as const)(
     '주문서 초기화는 %s 출처에 따라 성장 정보를 처리한다.',
-    (source) => {
-      const gear = createGrowingWeapon(source);
+    (scroll) => {
+      const gear = createGrowingWeapon(scroll);
       gear.applyGrowth({ attackPower: 1, magicPower: 1, armor: 1 });
       gear.applyStarforce();
       const growth = structuredClone(gear.data.growth);
 
       gear.resetUpgrade();
 
-      if (source === 'scroll') {
+      if (scroll !== undefined) {
         expect(gear.data.growth).toBeUndefined();
         expect(gear.data.growthOption).toBeUndefined();
         expect(gear.attributes.growthLevel).toBeUndefined();

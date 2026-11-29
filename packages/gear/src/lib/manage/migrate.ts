@@ -1,16 +1,29 @@
 import { GearReqData, GearReqJobData, VERSION } from '../data';
+import { getYggdrasilScrollName, YggdrasilType } from '../enhance/yggdrasil';
 import { ErrorCode, GearError } from '../error';
-import { GearDataV1, GearDataV2, GearDataV3, GearDataV4 } from './types';
+import {
+  GearDataV1,
+  GearDataV2,
+  GearDataV3,
+  GearDataV4,
+  GearDataV5,
+} from './types';
 import { getVersion } from './version';
 
-type AnyGearData = GearDataV1 | GearDataV2 | GearDataV3 | GearDataV4;
-type AnyVersion = 1 | 2 | 3 | 4;
-type CurrentGearData = GearDataV4;
+type AnyGearData =
+  | GearDataV1
+  | GearDataV2
+  | GearDataV3
+  | GearDataV4
+  | GearDataV5;
+type AnyVersion = 1 | 2 | 3 | 4 | 5;
+type CurrentGearData = GearDataV5;
 
 const migrators = {
   1: migrateV1ToV2,
   2: migrateV2ToV3,
   3: migrateV3ToV4,
+  4: migrateV4ToV5,
 };
 
 const errorGear = {
@@ -37,6 +50,7 @@ export function migrate(data: AnyGearData, version: 1): GearDataV1;
 export function migrate(data: AnyGearData, version: 2): GearDataV2;
 export function migrate(data: AnyGearData, version: 3): GearDataV3;
 export function migrate(data: AnyGearData, version: 4): GearDataV4;
+export function migrate(data: AnyGearData, version: 5): GearDataV5;
 export function migrate(data: AnyGearData): CurrentGearData;
 export function migrate(
   data: AnyGearData,
@@ -131,4 +145,43 @@ function migrateV3ToV4(data: GearDataV3): GearDataV4 {
       },
     };
   }
+}
+
+function migrateV4ToV5(data: GearDataV4): GearDataV5 {
+  const { growth, ...rest } = data;
+  if (!growth) return { ...rest, version: 5 };
+  const { source, ...rules } = growth;
+  if (source === 'growth') return { ...rest, version: 5, growth: rules };
+  const name = source === 'scroll' && identifyV4Yggdrasil(rules.levels);
+  return {
+    ...rest,
+    version: 5,
+    growth: { ...rules, scroll: name || '알 수 없는 이그드라실 주문서' },
+  };
+}
+
+function identifyV4Yggdrasil(
+  levels: NonNullable<GearDataV4['growth']>['levels'],
+) {
+  if (!levels || typeof levels !== 'object' || Array.isArray(levels)) return;
+  const count = Object.keys(levels).length;
+  if (count !== 3 && count !== 5) return;
+  const type = Object.values(YggdrasilType).find((stat) => {
+    for (let i = 1; i <= count; i++) {
+      const option = levels[i]?.option;
+      if (!option || Object.keys(option).length !== 1) return false;
+      const range = option[stat];
+      if (
+        !Array.isArray(range) ||
+        range.length !== 2 ||
+        range[0] !== 1 ||
+        range[1] !== 3
+      )
+        return false;
+    }
+    return true;
+  });
+  return type === undefined
+    ? undefined
+    : getYggdrasilScrollName(type, count === 5);
 }

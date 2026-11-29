@@ -16,7 +16,7 @@ export interface Scroll {
   /** 주문서 옵션 */
   option: Partial<GearUpgradeOption>;
   /** 이그드라실 주문서로 부여하는 성장 정보 */
-  growth?: GearGrowthData & { source: 'scroll' };
+  growth?: GearGrowthData & { scroll: string };
 }
 
 /**
@@ -123,7 +123,7 @@ export function resetUpgrade(gear: Gear) {
   gear.data.scrollUpgradeableCount = gear.scrollTotalUpgradeableCount;
   gear.data.scrollUpgradeCount = undefined;
   gear.data.scrollResilienceCount = undefined;
-  if (gear.data.growth?.source === 'scroll') {
+  if (gear.data.growth?.scroll !== undefined) {
     gear.data.growth = undefined;
     gear.data.growthOption = undefined;
     gear.attributes.growthLevel = undefined;

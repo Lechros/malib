@@ -10,4 +10,8 @@ export {
   GearType as GearTypeV3,
   type GearData as GearDataV3,
 } from '@malib/gearV3';
-export { GearType as GearTypeV4, type GearData as GearDataV4 } from '../data';
+export {
+  GearType as GearTypeV4,
+  type GearData as GearDataV4,
+} from '@malib/gearV4';
+export { GearType as GearTypeV5, type GearData as GearDataV5 } from '../data';

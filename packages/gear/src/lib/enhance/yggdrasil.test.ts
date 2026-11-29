@@ -31,6 +31,7 @@ describe('getYggdrasilScroll', () => {
         expect(scroll.name).toBe(
           `${advanced ? '고급 ' : ''}${name}의 이그드라실의 축복`,
         );
+        expect(scroll.growth?.scroll).toBe(scroll.name);
         expect(scroll.option).toEqual({});
         gear.applyScroll(scroll);
         const count = advanced ? 5 : 3;
@@ -133,11 +134,11 @@ describe('canApplyYggdrasil', () => {
     },
   );
 
-  it.each(['growth', 'scroll'] as const)(
+  it.each([undefined, '힘의 이그드라실의 축복'] as const)(
     '%s 출처의 성장 정보가 있으면 false를 반환한다.',
-    (source) => {
+    (scrollName) => {
       const gear = createTarget();
-      gear.data.growth = { source, levels: { 1: { exp: 0 } } };
+      gear.data.growth = { scroll: scrollName, levels: { 1: { exp: 0 } } };
       for (const advanced of [false, true]) {
         expect(canApplyYggdrasil(gear, advanced)).toBe(false);
         expect(gear.canApplyYggdrasil(advanced)).toBe(false);
@@ -173,12 +174,12 @@ describe('성장 주문서 적용', () => {
     expect(gear.scrollUpgradeCount).toBe(1);
   });
 
-  it.each(['growth', 'scroll'] as const)(
+  it.each([undefined, '힘의 이그드라실의 축복'] as const)(
     '%s 출처의 성장이 있으면 변경 없이 거부한다.',
-    (source) => {
+    (scrollName) => {
       const gear = createTarget();
       const scroll = getYggdrasilScroll(gear, YggdrasilType.str);
-      gear.data.growth = { source, levels: { 1: { exp: 0 } } };
+      gear.data.growth = { scroll: scrollName, levels: { 1: { exp: 0 } } };
       const before = structuredClone(gear.data);
       expect(canApplyScroll(gear, scroll)).toBe(false);
       expect(canApplyScroll(gear)).toBe(true);

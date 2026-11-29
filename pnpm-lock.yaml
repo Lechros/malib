@@ -196,6 +196,9 @@ importers:
       '@malib/gearV3':
         specifier: npm:@malib/gear@1.2.2
         version: '@malib/gear@1.2.2'
+      '@malib/gearV4':
+        specifier: npm:@malib/gear@2.3.0
+        version: '@malib/gear@2.3.0'
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
@@ -468,6 +471,9 @@ packages:
 
   '@malib/gear@1.2.2':
     resolution: {integrity: sha512-TUkyqKoOxTt4IyuCRL0neUKyGcjt5tNhVP+O6iakTaahijYGzYC6J4fdwWfh1Yny7W39r9IOUg9VlMklqrKCmg==}
+
+  '@malib/gear@2.3.0':
+    resolution: {integrity: sha512-FVs0FRy/VrimUdK1k5tkxALBRxzFwabm1gMWQJmR5OPBOMXTqzZ0wo82aM+ebmZLigQ2sJv5RqwiH+vD0TJHQQ==}
 
   '@manypkg/find-root@3.1.0':
     resolution: {integrity: sha512-BcSqCyKhBVZ5YkSzOiheMCV41kqAFptW6xGqYSTjkVTl9XQpr+pqHhwgGCOHQtjDCv7Is6EFyA14Sm5GVbVABA==}
@@ -2075,6 +2081,8 @@ snapshots:
   '@malib/gear@1.0.0-next.15': {}
 
   '@malib/gear@1.2.2': {}
+
+  '@malib/gear@2.3.0': {}
 
   '@manypkg/find-root@3.1.0':
     dependencies:

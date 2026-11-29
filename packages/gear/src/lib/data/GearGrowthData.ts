@@ -4,8 +4,8 @@ import { GearBaseOption } from './GearData';
  * 장비 성장 정보
  */
 export interface GearGrowthData {
-  /** 성장 출처 */
-  source: 'growth' | 'scroll';
+  /** 성장 주문서 이름 */
+  scroll?: string;
   /** 단계별 성장 정보. 가장 높은 레벨에 1을 더한 값이 최대 성장 레벨입니다. */
   levels: Record<number, GearGrowthLevelData>;
 }

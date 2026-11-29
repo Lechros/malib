@@ -29,7 +29,7 @@ describe('ReadonlyGear', () => {
             code: ErrorCode.Gear_Construct_UnsupportedDataVersion,
             context: {
               gear: { id: id ?? -1, name: data.name, errorLanguage: 'ko' },
-              expected: 4,
+              expected: 5,
               actual: 3,
             },
           }),
@@ -51,8 +51,8 @@ describe('ReadonlyGear', () => {
 
   describe('version', () => {
     const gear = createReadonlyGear();
-    it('4이다.', () => {
-      expect(gear.version).toBe(4);
+    it('5이다.', () => {
+      expect(gear.version).toBe(5);
     });
 
     it('직접 설정할 수 없다.', () => {
