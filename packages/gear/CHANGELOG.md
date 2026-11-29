@@ -1,5 +1,15 @@
 # @malib/gear
 
+## 2.4.0
+
+### Minor Changes
+
+- cf4510e: feat(gear): migrate equipment to version 5 and record the name of the growth scroll
+
+### Patch Changes
+
+- 522b10a: fix(gear): prevent Yggdrasil scrolls from being applied to Mechanic and Dragon equipment
+
 ## 2.3.0
 
 ### Minor Changes
