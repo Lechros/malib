@@ -30,5 +30,13 @@ jobs:
         with:
           cache: true
 
+      - name: Cache ttsc plugins
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/ttsc/plugins
+          key: ${{ runner.os }}-${{ runner.arch }}-ttsc-plugins-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-ttsc-plugins-
+
       - name: Run all checks
         run: pnpm all
