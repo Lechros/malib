@@ -21,6 +21,9 @@
     },
     "transit": {
       "dependsOn": ["^transit"]
+    },
+    "@malib/gear-validation#test": {
+      "dependsOn": ["build"]
     }
   }
 }
