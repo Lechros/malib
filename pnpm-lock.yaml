@@ -240,8 +240,8 @@ importers:
         specifier: workspace:*
         version: link:../typescript-config
       '@ttsc/unplugin':
-        specifier: 0.39.3
-        version: 0.39.3(ttsc@0.40.3(typescript@7.1.1-rc))
+        specifier: 0.40.1
+        version: 0.40.1(ttsc@0.40.3(typescript@7.1.1-rc))
       tsdown:
         specifier: ^0.23.8
         version: 0.23.10(typescript@7.1.1-rc)
@@ -1082,10 +1082,10 @@ packages:
     cpu: [x64]
     os: [linux]
 
-  '@ttsc/unplugin@0.39.3':
-    resolution: {integrity: sha512-2A6ArQXmgxL2lb2Ck+ycTMvEFC0EnLi4UZM/J6D2kbV8acfOMPPuNaKQBn8f7dQh49v2ZoP3POQJ3yo1CkVl1A==}
+  '@ttsc/unplugin@0.40.1':
+    resolution: {integrity: sha512-9U549t1afHUeZ0lR0hQrZDjK4xfTMDpBZLApniAIo45xIbJZb53zXvT8Be2rDW5FKnYJw/2BPjoWeqJLtGRBBQ==}
     peerDependencies:
-      ttsc: ^0.39.3
+      ttsc: ^0.40.1
 
   '@ttsc/win32-arm64@0.40.3':
     resolution: {integrity: sha512-PllCrmXe89yo53fKuZ4pPeE+kSITet/oHeHanR60CJ0AA6Bn62xW5hTJiioHVrKSLsBS2+tPFhU1tKSDtA4Hvw==}
@@ -2383,7 +2383,7 @@ snapshots:
   '@ttsc/linux-x64@0.40.3':
     optional: true
 
-  '@ttsc/unplugin@0.39.3(ttsc@0.40.3(typescript@7.1.1-rc))':
+  '@ttsc/unplugin@0.40.1(ttsc@0.40.3(typescript@7.1.1-rc))':
     dependencies:
       ttsc: 0.40.3(typescript@7.1.1-rc)
       unplugin: 2.3.11
