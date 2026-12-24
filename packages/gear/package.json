@@ -29,8 +29,8 @@
     "@malib/gearV3": "npm:@malib/gear@1.2.2",
     "@malib/gearV4": "npm:@malib/gear@2.3.0",
     "@repo/typescript-config": "workspace:*",
-    "tsdown": "^0.23.0",
-    "typescript": "^7.0.2",
+    "tsdown": "^0.23.11",
+    "typescript": "^7.1.2",
     "vitest": "^5.0.0"
   }
 }
