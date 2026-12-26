@@ -253,7 +253,7 @@ importers:
         version: 7.1.1-rc
       typia:
         specifier: ^15.5.0
-        version: 15.6.0(ttsc@0.40.3(typescript@7.1.1-rc))
+        version: 15.7.0(ttsc@0.40.3(typescript@7.1.1-rc))
 
   packages/typescript-config: {}
 
@@ -1081,11 +1081,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@typia/interface@15.6.0':
-    resolution: {integrity: sha512-cmKyCtUn3ChNMK6f9ukrci/OEfmDfqr7Z4Dfn4H0+UCKy204quKbZ3KAoJmxYhLxtBCnXL4nxKPQih+Zz9j6Bw==}
+  '@typia/interface@15.7.0':
+    resolution: {integrity: sha512-5sory8tL0tlvcRYG3pCUCvBSveDSkaghCelW8dQAVTsuXX8IVgg4PivAh+LrSQM1Dn6MkbKOuqKYNbD7QUw/MA==}
 
-  '@typia/utils@15.6.0':
-    resolution: {integrity: sha512-hSJL9e3X+G4I7fopSw+Q6gGfDP2FPvjskwrerLv8BZfn3ibS7QD+jIBc8kfjQvWIFYxtSTIaASeoDSeBFvN+WA==}
+  '@typia/utils@15.7.0':
+    resolution: {integrity: sha512-FVhUpuZlz7PJ49iWf7JqFw+2fCvtgB98OgXEVsPU8ck5NklAT7zwK3WCr+7RIMkfu2JEXgjuifOJig71X+Urqw==}
 
   '@vitest/mocker@5.1.2':
     resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
@@ -1509,10 +1509,10 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
-  typia@15.6.0:
-    resolution: {integrity: sha512-XHkaJH13Y/xEw+tmM3mC4WJQ3t+QWIqkxh4npom74r5rtcLYiN23HN3kRhgat8En/fIv+PkRhy1cXiX8HggbOQ==}
+  typia@15.7.0:
+    resolution: {integrity: sha512-Gt5LErURpGQecxAyToCgHI++Llhdein+cJ/wglnAIUDA8n6QyifY4zbHzEniONesOZJ88tVdyoWdd43gca1scQ==}
     peerDependencies:
-      ttsc: '>=0.40.0'
+      ttsc: '>=0.41.0'
     peerDependenciesMeta:
       ttsc:
         optional: true
@@ -2166,11 +2166,11 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.1-rc':
     optional: true
 
-  '@typia/interface@15.6.0': {}
+  '@typia/interface@15.7.0': {}
 
-  '@typia/utils@15.6.0':
+  '@typia/utils@15.7.0':
     dependencies:
-      '@typia/interface': 15.6.0
+      '@typia/interface': 15.7.0
 
   '@vitest/mocker@5.1.2(vite@8.4.4(yaml@2.9.1))':
     dependencies:
@@ -2601,10 +2601,10 @@ snapshots:
       '@typescript/typescript-win32-arm64': 7.1.1-rc
       '@typescript/typescript-win32-x64': 7.1.1-rc
 
-  typia@15.6.0(ttsc@0.40.3(typescript@7.1.1-rc)):
+  typia@15.7.0(ttsc@0.40.3(typescript@7.1.1-rc)):
     dependencies:
-      '@typia/interface': 15.6.0
-      '@typia/utils': 15.6.0
+      '@typia/interface': 15.7.0
+      '@typia/utils': 15.7.0
       randexp: 0.5.3
     optionalDependencies:
       ttsc: 0.40.3(typescript@7.1.1-rc)
