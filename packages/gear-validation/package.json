@@ -28,11 +28,11 @@
   "devDependencies": {
     "@malib/gear": "workspace:~2.4.0",
     "@repo/typescript-config": "workspace:*",
-    "@ttsc/unplugin": "0.40.1",
-    "tsdown": "^0.23.8",
-    "ttsc": "^0.40.0",
-    "typescript": "7.1.1-rc",
-    "typia": "^15.5.0"
+    "@ttsc/unplugin": "^0.41.2",
+    "tsdown": "^0.23.11",
+    "ttsc": "^0.41.2",
+    "typescript": "^7.1.2",
+    "typia": "^15.7.0"
   },
   "peerDependencies": {
     "@malib/gear": "workspace:~2.4.0"
