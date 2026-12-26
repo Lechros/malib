@@ -241,19 +241,19 @@ importers:
         version: link:../typescript-config
       '@ttsc/unplugin':
         specifier: 0.40.1
-        version: 0.40.1(ttsc@0.40.3(typescript@7.1.1-rc))
+        version: 0.40.1(ttsc@0.41.2(typescript@7.1.1-rc))
       tsdown:
         specifier: ^0.23.8
         version: 0.23.10(typescript@7.1.1-rc)
       ttsc:
-        specifier: ^0.40.0
-        version: 0.40.3(typescript@7.1.1-rc)
+        specifier: ^0.41.0
+        version: 0.41.2(typescript@7.1.1-rc)
       typescript:
         specifier: 7.1.1-rc
         version: 7.1.1-rc
       typia:
         specifier: ^15.5.0
-        version: 15.6.0(ttsc@0.40.3(typescript@7.1.1-rc))
+        version: 15.6.0(ttsc@0.41.2(typescript@7.1.1-rc))
 
   packages/typescript-config: {}
 
@@ -756,28 +756,28 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@ttsc/darwin-arm64@0.40.3':
-    resolution: {integrity: sha512-Sj9/uPMe7k6GXAvHe0xdfzZaefV5DR12z9/i/zpdnIerJWIlofq9ZYUb11FAG77zg6Rz3zQ5Ug5SuqePWkkZng==}
+  '@ttsc/darwin-arm64@0.41.2':
+    resolution: {integrity: sha512-IGHLy7tSY14/1y0WS+9rDRSNYPtJMnFEbfDKvhAtqr48CAujqOclatpU0ZDgZYC7sj5dDPKY3PRzA0WjVIMqrg==}
     cpu: [arm64]
     os: [darwin]
 
-  '@ttsc/darwin-x64@0.40.3':
-    resolution: {integrity: sha512-bA5icxOqQDN/WUm0oVLozh3sEUOxfy2RDWsiZ0S7mgVSIU/sYvEYhBwVruGjLfaFkWqZYWMAo3Tv6MIj88pplQ==}
+  '@ttsc/darwin-x64@0.41.2':
+    resolution: {integrity: sha512-DA4lDQnfD3S97xCWMDwV4jVFnOp8mQJYzFH/47hN6WxMPo2eGmaj0cEpGzRrws+g5hukn23n1eZiTTQbQt05ag==}
     cpu: [x64]
     os: [darwin]
 
-  '@ttsc/linux-arm64@0.40.3':
-    resolution: {integrity: sha512-rQHavSJsIiaHmdzooNWrs9ENYOkFKt4yfocks4mWF2TVjO1XrUFVFdLOzTJLhez7JNr1Nefz0KELUP66JG+Y5A==}
+  '@ttsc/linux-arm64@0.41.2':
+    resolution: {integrity: sha512-7JEzdp5Qn73EnSH25ivArsO+ZdTuUy7l7ohCYkaLReAiokb7PDHH4ltXWgdgmrYgGd1JSHz3gtaSyvmN3qTweA==}
     cpu: [arm64]
     os: [linux]
 
-  '@ttsc/linux-arm@0.40.3':
-    resolution: {integrity: sha512-6lwoztnddD9gb+Z7dEeIr94me2OjFFpFPrmaeo32ny3PA9VvwMyJfkmgQ42RSVA73wlLtbcUXSBnSWat1Faa+Q==}
+  '@ttsc/linux-arm@0.41.2':
+    resolution: {integrity: sha512-NMJ+IvseK73Piu01oIOhQEd2vS8uSW3jkvVhmKvfzmUjrW8Mj5+SfmqPyxo2vhMPYSsmi5yXTCd82sM1f1IXFA==}
     cpu: [arm]
     os: [linux]
 
-  '@ttsc/linux-x64@0.40.3':
-    resolution: {integrity: sha512-BI4qaqoWpHatQ7VJc1igBK1e4vN0JoKmmm3wLS9IKmviDsQM9VcoWsJHhiF5cLPiYne5C/BbjHLKhnEK7LY8lw==}
+  '@ttsc/linux-x64@0.41.2':
+    resolution: {integrity: sha512-K//T6cMigjdaDUYy/akd9Pa6qe/C6xGAPETWtlp20oKSiRCoDS9kxTZtSRbrE5iSmhTHvbXO6tt1Fvdk46oisw==}
     cpu: [x64]
     os: [linux]
 
@@ -786,13 +786,13 @@ packages:
     peerDependencies:
       ttsc: ^0.40.1
 
-  '@ttsc/win32-arm64@0.40.3':
-    resolution: {integrity: sha512-PllCrmXe89yo53fKuZ4pPeE+kSITet/oHeHanR60CJ0AA6Bn62xW5hTJiioHVrKSLsBS2+tPFhU1tKSDtA4Hvw==}
+  '@ttsc/win32-arm64@0.41.2':
+    resolution: {integrity: sha512-dEURj1cvTEqh8tI3BybFAoQt3SksCMG+ollF9tQ/u3rV2k1dyQIOBFWqzkAe72xSMif7FEa0hEoPFUFO0SyNIg==}
     cpu: [arm64]
     os: [win32]
 
-  '@ttsc/win32-x64@0.40.3':
-    resolution: {integrity: sha512-+EYnyeOYIUlr5satVQ2OL/mXxkEWOfGEwC4Y831/e5g6zEbSxyGVt+CEwK1Fx/oXZ6qZSzYum7bNZSICmgPNVw==}
+  '@ttsc/win32-x64@0.41.2':
+    resolution: {integrity: sha512-c9aiif/2R2FB2wT+w7TznJ6cQSCoQLGzEAIiHGQXgbDeu2a7676K49WDFnpOtejRNDUvYS7z4ccJjk+EkP50oQ==}
     cpu: [x64]
     os: [win32]
 
@@ -1488,12 +1488,12 @@ packages:
       unrun:
         optional: true
 
-  ttsc@0.40.3:
-    resolution: {integrity: sha512-hI1w9Qjcr2XgBTyjRLN/61Exy8fvmI0AuRNQkf6E5ER4Um7isxPiYeqcAHzwTwi6wkrKBOFIZBmGLFxtTV7mLw==}
+  ttsc@0.41.2:
+    resolution: {integrity: sha512-FkSOoklDm6aAXF9DCC25QOjO0L7Qgns8PgfaljLsZiR+QbaO0TZ/1h8UY0Gf53O0KGBccKKsFg7kItX8cAnPJQ==}
     engines: {node: '>=22.15.0'}
     hasBin: true
     peerDependencies:
-      typescript: '>=6.0.0 || >=7.1.0-0'
+      typescript: '>=7.1.0'
 
   turbo@2.11.16:
     resolution: {integrity: sha512-Ut0tuEUux6VniivDtLdxKN/qWNZGck/kVId1niAco5XXt4xJjeUMJ1OubOEf5ueBOGenTy4l/yBB1QBvZZpBsQ==}
@@ -1988,32 +1988,32 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@ttsc/darwin-arm64@0.40.3':
+  '@ttsc/darwin-arm64@0.41.2':
     optional: true
 
-  '@ttsc/darwin-x64@0.40.3':
+  '@ttsc/darwin-x64@0.41.2':
     optional: true
 
-  '@ttsc/linux-arm64@0.40.3':
+  '@ttsc/linux-arm64@0.41.2':
     optional: true
 
-  '@ttsc/linux-arm@0.40.3':
+  '@ttsc/linux-arm@0.41.2':
     optional: true
 
-  '@ttsc/linux-x64@0.40.3':
+  '@ttsc/linux-x64@0.41.2':
     optional: true
 
-  '@ttsc/unplugin@0.40.1(ttsc@0.40.3(typescript@7.1.1-rc))':
+  '@ttsc/unplugin@0.40.1(ttsc@0.41.2(typescript@7.1.1-rc))':
     dependencies:
-      ttsc: 0.40.3(typescript@7.1.1-rc)
+      ttsc: 0.41.2(typescript@7.1.1-rc)
       unplugin: 2.3.11
     optionalDependencies:
       fsevents: 2.3.3
 
-  '@ttsc/win32-arm64@0.40.3':
+  '@ttsc/win32-arm64@0.41.2':
     optional: true
 
-  '@ttsc/win32-x64@0.40.3':
+  '@ttsc/win32-x64@0.41.2':
     optional: true
 
   '@turbo/darwin-64@2.11.16':
@@ -2528,7 +2528,7 @@ snapshots:
       - tsrs
       - vue-tsc
 
-  ttsc@0.40.3(typescript@7.1.1-rc):
+  ttsc@0.41.2(typescript@7.1.1-rc):
     dependencies:
       acorn: 8.16.0
       cjs-module-lexer: 2.2.1
@@ -2536,13 +2536,13 @@ snapshots:
       typescript: 7.1.1-rc
       yaml: 2.9.1
     optionalDependencies:
-      '@ttsc/darwin-arm64': 0.40.3
-      '@ttsc/darwin-x64': 0.40.3
-      '@ttsc/linux-arm': 0.40.3
-      '@ttsc/linux-arm64': 0.40.3
-      '@ttsc/linux-x64': 0.40.3
-      '@ttsc/win32-arm64': 0.40.3
-      '@ttsc/win32-x64': 0.40.3
+      '@ttsc/darwin-arm64': 0.41.2
+      '@ttsc/darwin-x64': 0.41.2
+      '@ttsc/linux-arm': 0.41.2
+      '@ttsc/linux-arm64': 0.41.2
+      '@ttsc/linux-x64': 0.41.2
+      '@ttsc/win32-arm64': 0.41.2
+      '@ttsc/win32-x64': 0.41.2
       fsevents: 2.3.3
 
   turbo@2.11.16:
@@ -2601,13 +2601,13 @@ snapshots:
       '@typescript/typescript-win32-arm64': 7.1.1-rc
       '@typescript/typescript-win32-x64': 7.1.1-rc
 
-  typia@15.6.0(ttsc@0.40.3(typescript@7.1.1-rc)):
+  typia@15.6.0(ttsc@0.41.2(typescript@7.1.1-rc)):
     dependencies:
       '@typia/interface': 15.6.0
       '@typia/utils': 15.6.0
       randexp: 0.5.3
     optionalDependencies:
-      ttsc: 0.40.3(typescript@7.1.1-rc)
+      ttsc: 0.41.2(typescript@7.1.1-rc)
 
   unconfig-core@7.5.0:
     dependencies:

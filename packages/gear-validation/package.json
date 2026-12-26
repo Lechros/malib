@@ -30,7 +30,7 @@
     "@repo/typescript-config": "workspace:*",
     "@ttsc/unplugin": "0.40.1",
     "tsdown": "^0.23.8",
-    "ttsc": "^0.40.0",
+    "ttsc": "^0.41.0",
     "typescript": "7.1.1-rc",
     "typia": "^15.5.0"
   },
