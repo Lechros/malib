@@ -1,5 +1,11 @@
 # @malib/gear
 
+## 2.4.1
+
+### Patch Changes
+
+- bd7eab3: fix(gear): expose the JavaScript entry point and type declarations through package exports. Import from `@malib/gear` directly because package subpaths are no longer exported.
+
 ## 2.4.0
 
 ### Minor Changes
